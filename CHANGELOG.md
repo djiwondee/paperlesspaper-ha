@@ -8,11 +8,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 Planned as 2.2.0 (`manifest.json` already carries that version). Not released as a stable version
-yet: the `pre_dithered` option is only available in the pre-release `v2.2.0b`, because the
-paperlesspaper API validation and documentation for `pictureDevice` (paperlesspaper-web#207,
-paperlesspaper-docs#6) are not released yet (Issue #45).
-Pre-release `v2.2.0b1` adds the startup seeding of the event sensors and the "Last wake-up"
-sensor on top of `v2.2.0b`.
+yet; the changes below are available in the pre-releases `v2.2.0b` to `v2.2.0b3`.
+The `pre_dithered` option ships as experimental. 2.2.0 does not wait for the paperlesspaper API
+validation and documentation for `pictureDevice` (paperlesspaper-web#207, paperlesspaper-docs#6),
+which are not released yet (Issue #45).
 
 ### Added
 
