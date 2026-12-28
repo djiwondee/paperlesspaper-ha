@@ -235,18 +235,10 @@ codebase and must not proceed carelessly.
 
 ## Open Issues / On the Horizon
 
-- **`frame_orientation` Paper 7/Paper 13 mapping is an interim fix (v2.1.3)**: firmware ≥3.x's
-  4-state `orient` encoding differs by device model due to PCB alignment (Paper 7 vs Paper 13/L,
-  confirmed by the vendor `smarthomeagentur` on Issue #34 via a live PCB-alignment table).
-  `PaperlessOrientationSensor._resolve_map()` (sensor.py) branches on `device["kind"]`
-  (`"epd7"` vs `"openpaper13"`, unrecognized kinds default to the Paper 13 table with a one-time
-  warning). **This is explicitly interim**: the vendor stated a *future, unannounced* firmware
-  update will unify both models onto the Paper 7 table (tracked at
-  [paperlesspaper-firmware#61](https://github.com/paperlesspaper/paperlesspaper-firmware/issues/61)).
-  Once that ships, `kind=="openpaper13"` devices running the *new* firmware will need the Paper 7
-  map instead of the Paper 13 one — this will require a firmware-version-bounded follow-up once
-  that version number is known. Watch Issue #34 and the firmware ticket for updates; don't assume
-  this mapping is final.
+- `frame_orientation` mapping (Issues #34, #57): firmware 3.x Paper 7 and Paper 13/L from
+  firmware 3.0.25 share one `orient` table; Paper 13/L (and unknown kinds) on 3.x below 3.0.25 keep
+  the old table. 3.0.25 is the first production build containing paperlesspaper-firmware commit
+  d25393e. See `PaperlessOrientationSensor._resolve_map()` in sensor.py.
 - Future `paperlesspaper_local` integration (separate, offline firmware support) — prerequisites:
   stable offline firmware, reliable multi-frame local discovery (mDNS), documented local device
   API. Hybrid/middleware designs explicitly ruled out.
