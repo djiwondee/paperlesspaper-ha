@@ -19,10 +19,12 @@ Persistent project context for Claude Code. Read this file first in every sessio
   reference Paperless-ngx sources — they are irrelevant and confusing false positives.
 - Accepted into the official HACS default store, which is the catalog the Marketplace shows.
   Current stable release: **v2.1.5** (device registry deprecation fix). **2.2.0 is not released
-  yet**: `main` already carries it (`manifest.json` = 2.2.0, `pre_dithered` upload option, Issue
-  #45), but it is only available as the pre-releases `v2.2.0b` and `v2.2.0b1` (adds startup
-  seeding of the event sensors + "Last wake-up" sensor, branch `feat/initial-event-seeding`) until
-  the `pictureDevice` behaviour is clarified with the manufacturer (paperlesspaper-web#180).
+  as stable yet**: `main` carries it (`manifest.json` = 2.2.0), and it is available as the
+  pre-releases `v2.2.0b` to `v2.2.0b3`. Decision (2026-12-28): 2.2.0 does **not** wait for the
+  manufacturer's `pictureDevice` validation and docs (paperlesspaper-web#207,
+  paperlesspaper-docs#6, web#180). The `pre_dithered` option (Issue #45) ships as experimental.
+  Before the stable release, check the README table and its "not yet released" wording against
+  the state of those two pull requests.
 
 ## Session Workflow (applies to every new chat/session on this project)
 
