@@ -202,9 +202,9 @@ The integration fetches all new events since the last poll on every coordinator 
 
 The raw `orient` value reported by the device is encoded differently depending on firmware generation: firmware 2.x reports a 2-state value (0 = portrait, 3 = landscape), while firmware 3.x reports a 4-state value, one per physical rotation. Since v2.1.1 the integration detects each device's firmware version and maps accordingly: firmware < 3.x devices report the coarse `portrait`/`landscape` state (all the hardware can distinguish), while firmware ≥ 3.x devices report the exact rotation as one of 4 distinct states — useful when the orientation of an image needs to be chosen before upload.
 
-For firmware ≥ 3.x, the 4-state encoding is *also* device-model-dependent: Paper 7 and Paper 13/L devices use a different `orient` → rotation mapping due to a difference in PCB alignment (confirmed by the device vendor). The integration detects the device model from its `kind` field and picks the matching table automatically — no configuration needed.
+For firmware ≥ 3.x, the encoding also depends on the device model. Paper 13/L devices with a firmware older than 3.0.25 use a different `orient` → rotation mapping than the Paper 7. From firmware 3.0.25 on, both models report the same values. The integration picks the matching table from the model and firmware version, no configuration needed.
 
-**This model-aware mapping is an interim fix.** The vendor has said a future firmware update will unify both device models onto the same (Paper 7) table — no version number yet ([tracking ticket](https://github.com/paperlesspaper/paperlesspaper-firmware/issues/61)). Once that firmware ships, Paper 13/L devices updated to it will need to be read with the Paper 7 table instead, which will require a follow-up release once that firmware version is known. Until then, this mapping reflects the encoding confirmed by the vendor today. The raw integer is always available via the entity's `orientation_raw` attribute.
+The raw integer is always available via the entity's `orientation_raw` attribute.
 
 ### HA Events
 

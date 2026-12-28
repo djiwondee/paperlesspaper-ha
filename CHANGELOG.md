@@ -49,6 +49,10 @@ sensor on top of `v2.2.0b`.
 
 ### Fixed
 
+- `frame_orientation` showed the wrong rotation on Paper 13/L devices with firmware 3.0.25 or
+  newer: the vendor unified the raw `orient` encoding, so these devices now report the same values
+  as the Paper 7. The sensor uses the Paper 7 table for them; older 3.x firmware keeps the
+  previous Paper 13/L table. (Issue #57)
 - `upload_image` and `upload_random_image` failed with "No such file or directory" for images
   from media sources other than "My media", such as Immich or Synology Photos (Issue #54). These
   sources resolve to a relative Home Assistant URL (e.g. `/immich/...`), which was read as a local
